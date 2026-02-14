@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Jan Lönnqvist · Senior Creative Strategist · Snap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #FFFC00;
+    --yellow: #FFFC00;
+    --yellow-dark: #e6e300;
+    --text: #000000;
+    --text-dim: rgba(0,0,0,0.65);
+    --text-muted: rgba(0,0,0,0.35);
+    --border: rgba(0,0,0,0.12);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+    -webkit-font-smoothing: antialiased;
+}
+
+#scroll-spacer { height: 1400vh; }
+
+#webgl {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+}
+
+.cursor {
+    position: fixed;
+    width: 24px;
+    height: 24px;
+    border: 1.5px solid #000;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s, background 0.3s, border-color 0.3s;
+}
+
+.cursor.hover {
+    width: 64px;
+    height: 64px;
+    background: rgba(0, 0, 0, 0.06);
+    border-color: #000;
+}
+
+.cursor-dot {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background: #000;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+#loader {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+#loader.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+.loader-text {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #000;
+    animation: loaderPulse 1.5s ease-in-out infinite;
+}
+
+.loader-bar {
+    width: 120px;
+    height: 2px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.loader-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #000;
+    animation: loaderFill 1.8s ease-in-out forwards;
+}
+
+@keyframes loaderPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+@keyframes loaderFill { to { width: 100%; } }
+
+.tech-frame {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    pointer-events: none;
+}
+
+.corner {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    border-color: rgba(0,0,0,0.15);
+    border-style: solid;
+}
+
+.corner-tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+.corner-tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+.corner-bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.corner-br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+.scan-line {
+    position: absolute;
+    left: 68px;
+    right: 68px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,0.06), transparent);
+    animation: scanMove 6s linear infinite;
+}
+
+@keyframes scanMove {
+    0% { top: 20px; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { top: calc(100% - 20px); opacity: 0; }
+}
+
+#sparkle-container {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.data-sparkle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: #000;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.08s;
+}
+
+.data-sparkle.on {
+    opacity: 1;
+    box-shadow: 0 0 6px 3px rgba(0,0,0,0.15), 0 0 20px 10px rgba(0,0,0,0.05);
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 28px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+}
+
+.nav-logo svg {
+    height: 28px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 36px;
+}
+
+.nav-links a {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.3s;
+    cursor: none;
+}
+
+.nav-links a:hover { color: #000; }
+
+.zone {
+    position: fixed;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zone.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.zone-hero {
+    bottom: 14vh;
+    left: 6vw;
+    max-width: 600px;
+    transform: translateY(40px);
+}
+
+.zone-hero.active { transform: translateY(0); }
+
+.hero-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #000;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.hero-label::before {
+    content: '';
+    width: 36px;
+    height: 1.5px;
+    background: #000;
+}
+
+.hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(56px, 10vw, 110px);
+    font-weight: 800;
+    line-height: 0.88;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+}
+
+.hero-name .outline {
+    -webkit-text-stroke: 1.5px #000;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-role {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.7;
+    max-width: 540px;
+}
+
+.hero-role strong {
+    color: #000;
+    font-weight: 600;
+}
+
+.zone-side {
+    top: 50%;
+    max-width: 540px;
+    transform: translateY(-50%);
+}
+
+.zone-side.left {
+    left: 6vw;
+    transform: translateY(-50%) translateX(-60px);
+}
+
+.zone-side.left.active {
+    transform: translateY(-50%) translateX(0);
+}
+
+.zone-side.right {
+    right: 6vw;
+    text-align: right;
+    transform: translateY(-50%) translateX(60px);
+}
+
+.zone-side.right.active {
+    transform: translateY(-50%) translateX(0);
+}
+
+.zone-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.zone-side.right .zone-label { justify-content: flex-end; }
+
+.zone-label::before {
+    content: '';
+    width: 24px;
+    height: 1px;
+}
+
+.zone-label.dark { color: #000; }
+.zone-label.dark::before { background: #000; }
+.zone-label.mid { color: rgba(0,0,0,0.7); }
+.zone-label.mid::before { background: rgba(0,0,0,0.7); }
+.zone-label.grad {
+    color: #000;
+}
+.zone-label.grad::before { background: #000; }
+
+.zone-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    margin-bottom: 16px;
+}
+
+.zone-text {
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--text-dim);
+    line-height: 1.8;
+}
+
+.zone-text .hl { color: #000; font-weight: 600; }
+
+.zone-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 22px;
+}
+
+.zone-side.right .zone-tags { justify-content: flex-end; }
+
+.tag {
+    padding: 8px 16px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    transition: all 0.3s;
+}
+
+.tag:hover { border-color: #000; color: #000; }
+.tag.dark { border-color: rgba(0,0,0,0.3); color: #000; }
+.tag.mid { border-color: rgba(0,0,0,0.2); color: rgba(0,0,0,0.7); }
+
+.zone-period {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+}
+
+.zone-cta {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) translateY(40px);
+    text-align: center;
+    max-width: 560px;
+}
+
+.zone-cta.active {
+    transform: translate(-50%, -50%) translateY(0);
+}
+
+.cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(40px, 6vw, 72px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+.cta-title .grad {
+    color: #000;
+}
+
+.cta-text {
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 36px;
+}
+
+.cta-buttons { display: flex; gap: 14px; justify-content: center; }
+
+.btn {
+    padding: 15px 32px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: all 0.3s;
+    cursor: none;
+}
+
+.btn-primary {
+    background: #000;
+    color: var(--yellow);
+    border: none;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #000;
+    border: 1px solid var(--border);
+}
+
+.btn-secondary:hover { border-color: #000; color: #000; }
+
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: #000;
+    z-index: 101;
+    width: 0%;
+    transition: width 0.1s;
+}
+
+.zone-marker {
+    position: fixed;
+    right: 48px;
+    bottom: 48px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    z-index: 100;
+}
+
+.zone-marker .num {
+    color: #000;
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.scroll-hint {
+    position: fixed;
+    bottom: 48px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    z-index: 100;
+    opacity: 1;
+    transition: opacity 0.5s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+.scroll-hint.hidden { opacity: 0; }
+
+.scroll-line {
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(to bottom, #000, transparent);
+    animation: scrollPulse 2s infinite;
+}
+
+@keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+    50% { opacity: 1; transform: scaleY(1); }
+}
+
+@media (max-width: 768px) {
+    body { cursor: auto; }
+    .cursor, .cursor-dot { display: none; }
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    .zone-hero { left: 5vw; right: 5vw; bottom: 10vh; }
+    .zone-side { max-width: 90vw; }
+    .zone-side.left { left: 5vw; }
+    .zone-side.right { right: 5vw; }
+    .zone-marker { right: 24px; bottom: 24px; }
+    .cta-buttons { flex-direction: column; align-items: center; }
+    .corner { width: 32px; height: 32px; }
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+    <div class="loader-text">SNAP</div>
+    <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+
+<div class="tech-frame">
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+    <div class="scan-line"></div>
+</div>
+
+<div id="sparkle-container"></div>
+
+<canvas id="webgl"></canvas>
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+    <div class="nav-logo"><svg id="snap-logo" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="#000"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg></div>
+    <div class="nav-links">
+        <a href="#" onclick="scrollToZone(0);return false;">Start</a>
+        <a href="#" onclick="scrollToZone(5);return false;">Experience</a>
+        <a href="#" onclick="scrollToZone(10);return false;">Contact</a>
+    </div>
+</nav>
+
+<!-- Zone 0: Hero -->
+<div class="zone zone-hero active" data-zone="0">
+    <div class="hero-label">Senior Creative Strategist · Amsterdam</div>
+    <h1 class="hero-name">JAN<br><span class="outline">LÖNNQVIST</span></h1>
+    <p class="hero-role">10+ years turning <strong>brand strategy into creative campaigns</strong> that move audiences. From concept development to cross-functional execution — the strategic creative thinking and hands-on craft a Senior Creative Strategist at Snap demands.</p>
+</div>
+
+<!-- Zone 1: GLS Group -->
+<div class="zone zone-side left" data-zone="1">
+    <div class="zone-label dark">Current Role</div>
+    <div class="zone-period">2024 — Present</div>
+    <h2 class="zone-title">GLS Group</h2>
+    <p class="zone-text">Group Graphic Designer — <span class="hl">brand campaigns and visual systems across 40+ countries</span>. Developing creative strategies that translate across markets, channels, and audiences. The kind of cross-market campaign thinking Snap's brand partners need.</p>
+    <div class="zone-tags">
+        <span class="tag dark">40+ Countries</span>
+        <span class="tag dark">Campaign Systems</span>
+        <span class="tag">Cross-market</span>
+        <span class="tag">Strategy</span>
+    </div>
+</div>
+
+<!-- Zone 2: DHL -->
+<div class="zone zone-side right" data-zone="2">
+    <div class="zone-label mid">Freelance</div>
+    <div class="zone-period">Feb 2024 — Aug 2024</div>
+    <h2 class="zone-title">DHL Campaign<br>Delivery</h2>
+    <p class="zone-text">Senior Graphic Designer for an agency — creative campaign strategy across <span class="hl">12+ markets and 26 locations</span>. Collaborating with sales teams on multi-channel advertising campaigns. Launch campaign hit <span class="hl">20% of targeted leads</span> in month one. Data-driven creative at B2B scale.</p>
+    <div class="zone-tags">
+        <span class="tag mid">12+ Markets</span>
+        <span class="tag mid">Sales Enablement</span>
+        <span class="tag">Multi-channel</span>
+    </div>
+</div>
+
+<!-- Zone 3: Rituals -->
+<div class="zone zone-side left" data-zone="3">
+    <div class="zone-label dark">Full-time</div>
+    <div class="zone-period">Sep 2022 — Feb 2024</div>
+    <h2 class="zone-title">Rituals</h2>
+    <p class="zone-text">Visual Specialist — <span class="hl">creative campaign strategy, seasonal launches, and brand storytelling</span> across retail and digital. Developing concepts that connected product narratives to audience insights. Campaign frameworks from ideation through to in-store and social media execution.</p>
+    <div class="zone-tags">
+        <span class="tag dark">Campaign Strategy</span>
+        <span class="tag dark">Storytelling</span>
+        <span class="tag">Retail</span>
+        <span class="tag">Digital</span>
+    </div>
+</div>
+
+<!-- Zone 4: HelloFresh -->
+<div class="zone zone-side right" data-zone="4">
+    <div class="zone-label mid">Contract</div>
+    <div class="zone-period">Apr 2022 — Sep 2022</div>
+    <h2 class="zone-title">HelloFresh</h2>
+    <p class="zone-text">Creative / DTP — <span class="hl">led a team of three</span> across Benelux and France. Partnering with marketing and sales teams on campaign briefs and creative direction. Stakeholder management, cross-functional collaboration, and quality reviews — the collaborative pace Snap thrives on.</p>
+    <div class="zone-tags">
+        <span class="tag mid">Team Lead</span>
+        <span class="tag mid">Cross-functional</span>
+        <span class="tag">Brand Partners</span>
+    </div>
+</div>
+
+<!-- Zone 5: IKEA -->
+<div class="zone zone-side left" data-zone="5">
+    <div class="zone-label dark">In-house</div>
+    <div class="zone-period">Oct 2019 — Sep 2020</div>
+    <h2 class="zone-title">IKEA Group</h2>
+    <p class="zone-text">Graphic Artist in-house — creative campaigns and brand execution within IKEA's internal creative team. Led the <span class="hl">Luonnollisesti arvokasta</span> sustainability campaign including photography direction. Turning brand purpose into creative storytelling that resonates.</p>
+    <div class="zone-tags">
+        <span class="tag dark">In-house</span>
+        <span class="tag dark">Photography</span>
+        <span class="tag">Campaigns</span>
+        <span class="tag">Sustainability</span>
+    </div>
+</div>
+
+<!-- Zone 6: Valve -->
+<div class="zone zone-side right" data-zone="6">
+    <div class="zone-label mid">Freelance</div>
+    <div class="zone-period">Mar 2019 — Sep 2019</div>
+    <h2 class="zone-title">Valve Helsinki</h2>
+    <p class="zone-text"><span class="hl">Art Director</span> — creative strategy and concept development at a Helsinki agency. Brand campaigns, visual storytelling, and managing multi-client creative accounts. The agency-side experience of working with brand partners on advertising campaigns.</p>
+    <div class="zone-tags">
+        <span class="tag mid">Creative Strategy</span>
+        <span class="tag mid">Art Direction</span>
+        <span class="tag">Agency</span>
+    </div>
+</div>
+
+<!-- Zone 7: Helsinki Agencies -->
+<div class="zone zone-side left" data-zone="7">
+    <div class="zone-label grad">Agency Foundation</div>
+    <div class="zone-period">2013 — 2019</div>
+    <h2 class="zone-title">Helsinki<br>Agencies</h2>
+    <p class="zone-text">Five years across <span class="hl">Planex, Pixmill, Cocomms, Lönnberg, and Multiprint</span>. Brand campaigns, creative concepts, advertising systems. Deep expertise in <span class="hl">translating brand strategy into visual campaigns</span> — the creative foundation that makes strategic thinking tangible.</p>
+    <div class="zone-tags">
+        <span class="tag dark">Brand Campaigns</span>
+        <span class="tag mid">Advertising</span>
+        <span class="tag">Concepts</span>
+        <span class="tag">Strategy</span>
+    </div>
+</div>
+
+<!-- Zone 8: Tools -->
+<div class="zone zone-side right" data-zone="8">
+    <div class="zone-label dark">Tools + Craft</div>
+    <h2 class="zone-title">What I<br>Deliver</h2>
+    <p class="zone-text"><span class="hl">Adobe Creative Suite</span> — Photoshop, InDesign, Illustrator, After Effects. <span class="hl">Keynote</span> presentations and pitch decks. Google Suite for collaboration. Creative strategy frameworks, campaign concepts, and visual storytelling across every format from social to experiential.</p>
+    <div class="zone-tags">
+        <span class="tag dark">Adobe Suite</span>
+        <span class="tag mid">Keynote</span>
+        <span class="tag dark">Google Suite</span>
+        <span class="tag mid">After Effects</span>
+        <span class="tag">Figma</span>
+        <span class="tag">AI Tools</span>
+    </div>
+</div>
+
+<!-- Zone 9: Why Snap -->
+<div class="zone zone-side left" data-zone="9">
+    <div class="zone-label grad">Why Snap</div>
+    <h2 class="zone-title">Creative<br>That Moves</h2>
+    <p class="zone-text">Snap is where creativity meets culture — and that intersection is exactly where I work best. A decade of <span class="hl">turning brand strategy into campaigns that connect</span> across international markets. Working with sales teams and brand partners to develop creative advertising that doesn't just look good — it performs. Ready to bring strategic creative thinking to Snapchat's advertising ecosystem in Amsterdam.</p>
+</div>
+
+<!-- Zone 10: CTA -->
+<div class="zone zone-cta" data-zone="10">
+    <h2 class="cta-title">Let's Build<br><span class="grad">What's Next</span></h2>
+    <p class="cta-text">Ready to bring creative strategy, campaign craft, and 10+ years of international experience to Snap's team in Amsterdam.</p>
+    <div class="cta-buttons">
+        <a href="https://definitelynotjan.github.io/Portfolio/" target="_blank" class="btn btn-primary">View Portfolio</a>
+        <a href="mailto:jan.lonnqvist@windowslive.com" class="btn btn-secondary">Get in Touch</a>
+    </div>
+</div>
+
+<div class="zone-marker"><span class="num">01</span><span id="zoneLabel">START</span></div>
+<div class="scroll-hint" id="scrollHint">Scroll<div class="scroll-line"></div></div>
+
+<div id="scroll-spacer"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
+
+const isMobile = /Mobi|Android/i.test(navigator.userAgent) || window.innerWidth < 768;
+
+const cursorEl = document.getElementById('cursor');
+const cursorDot = document.getElementById('cursorDot');
+let mouseX = innerWidth / 2, mouseY = innerHeight / 2;
+let cursorX = mouseX, cursorY = mouseY;
+
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
+document.querySelectorAll('a, .btn').forEach(el => {
+    el.addEventListener('mouseenter', () => cursorEl.classList.add('hover'));
+    el.addEventListener('mouseleave', () => cursorEl.classList.remove('hover'));
+});
+
+setTimeout(() => document.getElementById('loader').classList.add('done'), 2200);
+
+const sparkleContainer = document.getElementById('sparkle-container');
+const sparkleEls = [];
+for (let i = 0; i < 30; i++) {
+    const s = document.createElement('div');
+    s.className = 'data-sparkle';
+    s.style.left = Math.random() * 100 + '%';
+    s.style.top = Math.random() * 100 + '%';
+    sparkleContainer.appendChild(s);
+    sparkleEls.push(s);
+}
+setInterval(() => {
+    const count = 1 + Math.floor(Math.random() * 2);
+    for (let i = 0; i < count; i++) {
+        const s = sparkleEls[Math.floor(Math.random() * sparkleEls.length)];
+        s.classList.add('on');
+        setTimeout(() => s.classList.remove('on'), 60 + Math.random() * 100);
+    }
+}, 300 + Math.random() * 500);
+
+// ── THREE.JS ──
+const canvas = document.getElementById('webgl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setClearColor(0xFFFC00);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0xFFFC00, 0.008);
+
+const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.1, 1000);
+camera.position.set(0, 0, 18);
+
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloomPass = new UnrealBloomPass(
+    new THREE.Vector2(innerWidth, innerHeight),
+    0.1, 0.2, 0.95
+);
+composer.addPass(bloomPass);
+
+// ── ENVIRONMENT MAP ──
+const pmremGenerator = new THREE.PMREMGenerator(renderer);
+const envScene = new THREE.Scene();
+const envGeo = new THREE.IcosahedronGeometry(100, 4);
+const envMat = new THREE.ShaderMaterial({
+    side: THREE.BackSide,
+    uniforms: {},
+    vertexShader: `
+        varying vec3 vWorldPos;
+        void main() {
+            vWorldPos = position;
+            gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+    `,
+    fragmentShader: `
+        varying vec3 vWorldPos;
+        void main() {
+            vec3 dir = normalize(vWorldPos);
+            float t = dir.y * 0.5 + 0.5;
+            vec3 col = mix(vec3(0.95, 0.94, 0.2), vec3(1.0, 0.99, 0.0), t);
+            float s1 = smoothstep(0.85, 1.0, dot(dir, normalize(vec3(1.0, 0.8, -0.5))));
+            float s2 = smoothstep(0.88, 1.0, dot(dir, normalize(vec3(-0.8, 0.3, 0.7))));
+            float s3 = smoothstep(0.9, 1.0, dot(dir, normalize(vec3(0.2, -0.9, 0.3))));
+            col += vec3(1.0, 1.0, 1.0) * s1 * 0.2;
+            col += vec3(1.0, 1.0, 0.8) * s2 * 0.15;
+            col += vec3(1.0, 1.0, 1.0) * s3 * 0.2;
+            gl_FragColor = vec4(col, 1.0);
+        }
+    `
+});
+envScene.add(new THREE.Mesh(envGeo, envMat));
+const envMap = pmremGenerator.fromScene(envScene, 0.04).texture;
+scene.environment = envMap;
+
+// ── SNAP GHOST LOGO (3D EXTRUDED) ──
+const svgLoader = new SVGLoader();
+const snapSvg = document.getElementById('snap-logo').outerHTML;
+const svgData = svgLoader.parse(snapSvg);
+
+const extrudeSettings = {
+    depth: 12,
+    bevelEnabled: true,
+    bevelThickness: 1.0,
+    bevelSize: 0.6,
+    bevelSegments: 3,
+    curveSegments: 10,
+};
+
+const ghostMat = new THREE.MeshPhysicalMaterial({
+    color: 0x000000,
+    emissive: 0x111111,
+    emissiveIntensity: 0.1,
+    metalness: 0.4,
+    roughness: 0.2,
+    envMap: envMap,
+    envMapIntensity: 0.6,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.05,
+    side: THREE.DoubleSide,
+});
+
+const logoInner = new THREE.Group();
+svgData.paths.forEach(path => {
+    SVGLoader.createShapes(path).forEach(shape => {
+        const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+        geo.computeVertexNormals();
+        logoInner.add(new THREE.Mesh(geo, ghostMat));
+    });
+});
+
+const logoBox = new THREE.Box3().setFromObject(logoInner);
+const logoCenter = logoBox.getCenter(new THREE.Vector3());
+const logoSize = logoBox.getSize(new THREE.Vector3());
+logoInner.position.set(-logoCenter.x, -logoCenter.y, -logoCenter.z);
+
+const logoMesh = new THREE.Group();
+logoMesh.add(logoInner);
+const sc = 12 / Math.max(logoSize.x, logoSize.y);
+logoMesh.scale.set(sc, -sc, sc);
+scene.add(logoMesh);
+
+// ── FLOATING PARTICLES ──
+const particleCount = 150;
+const pGeo = new THREE.BufferGeometry();
+const pPos = new Float32Array(particleCount * 3);
+const pBasePos = [];
+
+for (let i = 0; i < particleCount; i++) {
+    const theta = Math.random() * Math.PI * 2;
+    const phi = Math.acos(2 * Math.random() - 1);
+    const r = 6 + Math.random() * 18;
+    pPos[i*3] = r * Math.sin(phi) * Math.cos(theta);
+    pPos[i*3+1] = r * Math.sin(phi) * Math.sin(theta);
+    pPos[i*3+2] = r * Math.cos(phi);
+    pBasePos.push({ x: pPos[i*3], y: pPos[i*3+1], z: pPos[i*3+2] });
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
+
+const pCanvas = document.createElement('canvas');
+pCanvas.width = 32; pCanvas.height = 32;
+const pCtx = pCanvas.getContext('2d');
+const pGrad = pCtx.createRadialGradient(16, 16, 0, 16, 16, 16);
+pGrad.addColorStop(0, 'rgba(0,0,0,1)');
+pGrad.addColorStop(0.4, 'rgba(0,0,0,0.4)');
+pGrad.addColorStop(1, 'rgba(0,0,0,0)');
+pCtx.fillStyle = pGrad;
+pCtx.fillRect(0, 0, 32, 32);
+
+const pMat = new THREE.PointsMaterial({
+    size: 0.1, map: new THREE.CanvasTexture(pCanvas), color: 0x000000,
+    transparent: true, opacity: 0.2,
+    blending: THREE.NormalBlending, depthWrite: false, sizeAttenuation: true
+});
+scene.add(new THREE.Points(pGeo, pMat));
+
+// ── GRID FLOOR ──
+const gridHelper = new THREE.GridHelper(60, 40, 0xe6e300, 0xf0ed30);
+gridHelper.position.y = -8;
+gridHelper.material.transparent = true;
+gridHelper.material.opacity = 0.3;
+scene.add(gridHelper);
+
+// ── LIGHTING ──
+scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+keyLight.position.set(8, 15, 10);
+scene.add(keyLight);
+
+const accentLight1 = new THREE.PointLight(0xFFFC00, 0.8, 40);
+accentLight1.position.set(-8, 5, 8);
+scene.add(accentLight1);
+
+const accentLight2 = new THREE.PointLight(0xffffff, 0.5, 40);
+accentLight2.position.set(8, -5, -6);
+scene.add(accentLight2);
+
+const rimLight = new THREE.DirectionalLight(0xffffff, 0.5);
+rimLight.position.set(-5, -3, -10);
+scene.add(rimLight);
+
+const flashLight = new THREE.PointLight(0xffffff, 0, 50);
+flashLight.position.set(0, 8, 12);
+scene.add(flashLight);
+
+// ── SCROLL ──
+let scroll = 0, targetScroll = 0;
+const scrollHeight = document.getElementById('scroll-spacer').offsetHeight - innerHeight;
+
+const zones = document.querySelectorAll('.zone');
+const zoneLabel = document.getElementById('zoneLabel');
+const scrollHint = document.getElementById('scrollHint');
+const progressBar = document.getElementById('progressBar');
+
+const zoneNames = ['START', 'GLS GROUP', 'DHL', 'RITUALS', 'HELLOFRESH', 'IKEA', 'VALVE', 'HELSINKI', 'CRAFT', 'WHY SNAP', 'CONNECT'];
+const zoneThresholds = [0, 0.07, 0.15, 0.24, 0.33, 0.42, 0.51, 0.60, 0.69, 0.79, 0.90];
+
+let currentZone = 0;
+
+window.addEventListener('scroll', () => {
+    targetScroll = scrollY / scrollHeight;
+}, { passive: true });
+
+window.scrollToZone = function(index) {
+    window.scrollTo({ top: zoneThresholds[index] * scrollHeight, behavior: 'smooth' });
+};
+
+// ── ANIMATION ──
+let prevTime = performance.now() / 1000;
+let elapsed = 0;
+let flashCooldown = 0;
+
+function animate() {
+    requestAnimationFrame(animate);
+    const now = performance.now() / 1000;
+    const dt = now - prevTime;
+    prevTime = now;
+    elapsed += dt;
+    const time = elapsed;
+
+    scroll += (targetScroll - scroll) * 0.06;
+
+    if (!isMobile) {
+        cursorX += (mouseX - cursorX) * 0.1;
+        cursorY += (mouseY - cursorY) * 0.1;
+        cursorEl.style.left = cursorX + 'px';
+        cursorEl.style.top = cursorY + 'px';
+        cursorDot.style.left = mouseX + 'px';
+        cursorDot.style.top = mouseY + 'px';
+    }
+
+    progressBar.style.width = (scroll * 100) + '%';
+
+    let newZone = 0;
+    for (let i = zoneThresholds.length - 1; i >= 0; i--) {
+        if (scroll >= zoneThresholds[i] - 0.03) { newZone = i; break; }
+    }
+    if (newZone !== currentZone) {
+        currentZone = newZone;
+        zoneLabel.textContent = zoneNames[currentZone];
+    }
+    zones.forEach((zone, i) => zone.classList.toggle('active', i === currentZone));
+    scrollHint.classList.toggle('hidden', scroll > 0.03);
+    document.querySelector('.zone-marker .num').textContent = String(currentZone + 1).padStart(2, '0');
+
+    // Logo rotation + float
+    logoMesh.rotation.y = time * 0.12 + scroll * Math.PI * 2;
+    logoMesh.rotation.x = Math.sin(time * 0.1) * 0.06 + scroll * 0.3;
+    logoMesh.rotation.z = Math.cos(time * 0.07) * 0.03;
+    logoMesh.position.y = Math.sin(time * 0.35) * 0.2;
+    logoMesh.position.x = Math.sin(time * 0.12) * 0.15;
+
+    ghostMat.emissiveIntensity = 0.1 + Math.sin(time * 0.8) * 0.03;
+
+    gridHelper.position.z = scroll * -10;
+
+    const pArr = pGeo.attributes.position.array;
+    for (let i = 0; i < particleCount; i++) {
+        const idx = i*3, bp = pBasePos[i];
+        pArr[idx] = bp.x + Math.sin(time*0.2+i*0.5)*0.5;
+        pArr[idx+1] = bp.y + Math.cos(time*0.15+i*0.3)*0.4;
+        pArr[idx+2] = bp.z + Math.sin(time*0.1+i*0.2)*0.3;
+    }
+    pGeo.attributes.position.needsUpdate = true;
+
+    flashCooldown -= dt;
+    if (flashCooldown <= 0 && Math.random() < 0.02) {
+        flashLight.intensity = 1.5 + Math.random() * 1;
+        const angle = Math.random() * Math.PI * 2;
+        flashLight.position.set(Math.cos(angle)*12, 5+Math.random()*6, Math.sin(angle)*12);
+        flashCooldown = 0.4 + Math.random() * 0.8;
+    }
+    flashLight.intensity *= 0.9;
+
+    accentLight1.intensity = 0.8 + Math.sin(time * 0.5) * 0.2;
+    accentLight2.intensity = 0.5 + Math.cos(time * 0.4) * 0.1;
+
+    const mx = (mouseX / innerWidth - 0.5) * 2;
+    const my = (mouseY / innerHeight - 0.5) * -2;
+
+    const camAngle = scroll * Math.PI * 4;
+    const camRadius = 14 + Math.sin(scroll * Math.PI * 3) * 4;
+    const camHeight = Math.sin(scroll * Math.PI * 2.5) * 6
+                    + Math.cos(scroll * Math.PI * 4) * 3;
+
+    camera.position.x = Math.sin(camAngle) * camRadius + mx * 1.5;
+    camera.position.y = camHeight + my * 1.0;
+    camera.position.z = Math.cos(camAngle) * camRadius;
+
+    const lookOffX = Math.sin(scroll * Math.PI * 3) * 5;
+    const lookOffY = Math.cos(scroll * Math.PI * 2) * 3;
+    camera.lookAt(
+        logoMesh.position.x + lookOffX,
+        logoMesh.position.y + lookOffY,
+        logoMesh.position.z
+    );
+    camera.rotateZ(Math.sin(scroll * Math.PI * 2.5) * 0.04);
+
+    composer.render();
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+    composer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
